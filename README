@@ -1,0 +1,53 @@
+# DESAFIO - Modelagem de um Sistema Bancário em POO com Python
+
+Apresentação do Desafio de Modelagem de um Sistema Bancário em POO com Python
+
+
+## Sistema Bancário Orientado a Objetos
+
+Este projeto simula um sistema bancário básico utilizando conceitos de Programação Orientada a Objetos (POO) em Python. Ele foi desenvolvido como exercício prático para consolidar o uso de classes, herança, encapsulamento e abstração, além de promover boas práticas de organização de código.
+
+### Objetivo
+
+O sistema permite o gerenciamento de clientes, contas bancárias e transações financeiras (depósitos e saques), com controle de histórico e regras específicas para contas do tipo corrente. A interface é baseada em menu interativo via terminal.
+
+### Estrutura do Sistema
+
+O código está dividido em classes que representam os principais elementos do domínio bancário:
+
+- **Cliente**: Classe base que armazena o endereço e as contas associadas.
+- **PessoaFisica**: Herda de `Cliente` e adiciona atributos como nome, CPF e data de nascimento.
+- **Conta**: Classe abstrata que representa uma conta bancária genérica, com saldo, número, agência e histórico de transações.
+- **ContaCorrente**: Especialização de `Conta` com regras de limite de saque e número máximo de saques diários.
+- **Transacao (abstract)**: Interface para operações financeiras, com subclasses:
+  - `Deposito`
+  - `Saque`
+- **Historico**: Armazena todas as transações realizadas em uma conta, com data, tipo e valor.
+
+### Funcionalidades
+
+- Criar clientes (Pessoa Física)
+- Criar contas correntes associadas a clientes
+- Realizar depósitos e saques com validações
+- Exibir extrato com histórico de transações
+- Listar todas as contas criadas
+
+### Interface
+
+A interação com o sistema é feita por meio de um menu textual com as seguintes opções:
+
+```
+[d] Depositar
+[s] Sacar
+[e] Extrato
+[nc] Nova conta
+[lc] Listar contas
+[nu] Novo usuário
+[q] Sair
+```
+
+### Observações
+
+- Cada cliente pode ter múltiplas contas, mas o sistema atualmente seleciona automaticamente a primeira conta associada.
+- O sistema não persiste dados entre execuções (sem banco de dados ou arquivos).
+- O CPF é utilizado como identificador único para clientes.
